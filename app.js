@@ -269,6 +269,15 @@ function openDialog(content, { near, wide } = {}) {
   }
 }
 dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+// The iPhone keyboard pushes the whole page up and doesn't always put it back. Wait a
+// moment, so the page never moves under a tap that is still being handled.
+function settle() {
+  setTimeout(() => {
+    if (phone.matches && !document.activeElement?.matches("input[type=text]") && (scrollY || visualViewport?.offsetTop)) scrollTo(0, 0);
+  }, 350);
+}
+dialog.addEventListener("focusout", settle);
+dialog.addEventListener("close", settle);
 
 function when(e) {
   if (e.allDay) return longDay(e.from) + (e.to > e.from ? " to " + longDay(e.to) : "");

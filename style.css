@@ -139,13 +139,15 @@ fieldset label, .cal { display: flex; gap: 8px; align-items: baseline; padding: 
   .ghost { line-height: 12px; }
   .extend { padding: 9px 16px; }
   /* Dialogs become sheets at the bottom, within reach of your thumb. */
-  dialog, dialog.wide { width: 100%; max-width: 100%; max-height: 88%; margin: auto 0 0 !important; border-radius: 16px 16px 0 0; border-width: 1px 0 0; overscroll-behavior: contain; }
+  /* "absolute", not the default "fixed": after the keyboard closes, iPhones can draw fixed
+     elements in one place and register taps in another. */
+  dialog, dialog.wide { position: absolute; width: 100%; max-width: 100%; max-height: 88%; margin: auto 0 0 !important; border-radius: 16px 16px 0 0; border-width: 1px 0 0; overscroll-behavior: contain; }
   .dlg { padding: 18px 18px calc(20px + env(safe-area-inset-bottom)); }
   .dlg button, .dlg .primary { padding: 9px 14px; } .dlg .close { padding: 4px 13px; font-size: 22px; }
   .dlg input[type=text] { font-size: 16px; padding: 10px; } /* below 16px iPhones zoom in */
   fieldset label, .cal { padding: 8px 0; }
   .daylist { gap: 6px; } .daylist .chip { padding: 11px 12px; font-size: 16px; border-radius: 8px; letter-spacing: 0; }
-  #toast { bottom: calc(18px + env(safe-area-inset-bottom)); width: max-content; }
+  #toast { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); width: max-content; }
   .setup-inner { padding: 24px 18px 40px; }
   .setup-inner .primary, .setup-inner button { padding: 11px 16px; }
 }
