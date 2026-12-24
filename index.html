@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vibey">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Vibey Calendar</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="google.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header id="bar">
+  <h1 id="heading" aria-live="polite"></h1>
+  <nav id="months" aria-label="Jump to month"></nav>
+  <div class="tools">
+    <button id="today">Today</button>
+    <div class="zoom" role="group" aria-label="Weeks on screen">
+      <button id="fewer" aria-label="Show fewer weeks" title="Fewer weeks">−</button>
+      <output id="weeks"></output>
+      <button id="more" aria-label="Show more weeks" title="More weeks">+</button>
+    </div>
+    <button id="ghosts" aria-pressed="false"></button>
+    <button id="sync"></button>
+    <button id="settings">Settings</button>
+  </div>
+</header>
+<div id="notice" role="alert" hidden></div>
+<main id="scroller" tabindex="0" aria-label="Calendar weeks"></main>
+
+<section id="setup" hidden>
+  <div class="setup-inner" id="welcome">
+    <h2>Vibey Calendar</h2>
+    <p id="homescreen"><b>First, put it on your home screen:</b> tap Share in Safari, then <b>Add to Home Screen</b>. Open Vibey from there and sign in.</p>
+    <p>Sign in to see your Google Calendar. Vibey can read your calendar but can’t change it. It keeps your short names and hidden items in its own private file in your Google Drive, and can’t see your other files.</p>
+    <p class="hint">Google will warn that it hasn’t verified this app, because it’s your own. Choose <b>Advanced</b>, then <b>Go to…</b>. Tick both permissions.</p>
+    <div class="row"><button class="primary" id="signin">Sign in with Google</button><button class="demo">Try sample data</button></div>
+  </div>
+  <div class="setup-inner" id="unconfigured">
+    <h2>Almost ready</h2>
+    <p>This site still needs a Google client ID. Do this on a computer, in the Google Cloud project you already made.</p>
+    <ol>
+      <li><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noreferrer">Enable the Google Drive API</a>. It stores your short names.</li>
+      <li><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer">Open Clients</a>, choose <b>Create client</b>, and pick type <b>Web application</b>.</li>
+      <li>Under <b>Authorized JavaScript origins</b>, add <code id="origin"></code></li>
+      <li>Under <b>Authorized redirect URIs</b>, add <code id="redirect"></code></li>
+      <li>Copy the <b>client ID</b> into <code>config.js</code> and publish that file again. Leave the client secret out.</li>
+    </ol>
+    <div class="row"><button class="demo">Try sample data</button></div>
+  </div>
+</section>
+
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
