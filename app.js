@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const scroller = $("scroller"), dialog = $("dialog");
 const phone = matchMedia("(max-width: 700px), (max-height: 500px)");
-let HEAD = 28, TOP = 23, LANE = 20; // same sizes as --head, --top and --lane in style.css
+let HEAD = 28, TOP = 23, LANE = 20; // same sizes as --head and --top in style.css; setRowHeight() sets --lane
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 let S = null, ghosts = false, rows = new Map(), firstWeek = 0, lastWeek = 0, busy = false, syncError = null, todayShown;
 
@@ -150,7 +150,13 @@ function render() {
 function rowHeight() { return parseFloat(scroller.style.getPropertyValue("--row")) || 120; }
 let drawnSize = "";
 const sizeNow = () => scroller.clientWidth + "x" + scroller.clientHeight;
-function setRowHeight() { drawnSize = sizeNow(); [HEAD, TOP, LANE] = phone.matches ? [22, 19, 15] : [28, 23, 20]; scroller.style.setProperty("--row", Math.max(62, Math.floor((scroller.clientHeight - HEAD) / S.settings.weeks)) + "px"); }
+function setRowHeight() {
+  drawnSize = sizeNow(); [HEAD, TOP] = phone.matches ? [22, 19] : [28, 23];
+  const row = Math.max(62, Math.floor((scroller.clientHeight - HEAD) / S.settings.weeks));
+  // Shrink the lines (and their text, see .chip) when that is needed to fit five events in a day.
+  LANE = Math.max(phone.matches ? 13 : 14, Math.min(phone.matches ? 15 : 20, Math.floor((row - TOP) / 5)));
+  scroller.style.setProperty("--row", row + "px"); scroller.style.setProperty("--lane", LANE + "px");
+}
 
 // Hide names that don't fit and count them in the corner. Read everything first, then write.
 function measure() {
@@ -163,7 +169,7 @@ function measure() {
   for (const [cell, clipped] of jobs) {
     clipped.forEach(c => c.classList.add("clip"));
     const n = clipped.length + cell.lost;
-    cell.firstChild.append(el("button", { className: "over", textContent: "+" + n, title: `${n} more`, "aria-label": `${n} more on ${longDay(cell.day)}`, onclick: () => dayDialog(cell.day) }));
+    cell.firstChild.append(el("button", { className: "over", textContent: phone.matches ? "+" + n : `+${n} more`, title: `${n} more`, "aria-label": `${n} more on ${longDay(cell.day)}`, onclick: () => dayDialog(cell.day) }));
   }
 }
 

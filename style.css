@@ -61,9 +61,11 @@ h1 { font: 600 25px/1.1 var(--display); margin: 0; min-width: 8.2em; }
 .top button:hover { background: var(--line); }
 .top .first { font-weight: 700; }
 .today .date { background: var(--accent); color: var(--on-accent); margin-left: 3px; font-weight: 700; }
-.top .over { font-size: 12px; color: var(--muted); }
+.top .date { min-width: 0; overflow: hidden; }
+.top .over { flex: none; padding: 0 7px; border-radius: 9px; font-size: 12px; line-height: 17px; font-weight: 700; background: var(--ink); color: var(--paper); }
+.top .over:hover { background: var(--accent); color: var(--on-accent); }
 .flow { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px 3px; padding: calc(var(--lanes, 0) * var(--lane) + 1px) 4px 0; }
-.chip { max-width: 100%; height: 18px; line-height: 17px; font-size: 12.5px; padding: 0 5px; border: 0; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; text-align: left;
+.chip { max-width: 100%; height: calc(var(--lane) - 2px); line-height: calc(var(--lane) - 3px); font-size: calc(var(--lane) * .4 + 4.5px); padding: 0 5px; border: 0; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; text-align: left;
   background: color-mix(in srgb, var(--c) var(--chip), var(--chipbase)); }
 .chip:hover, .bar:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .chip time { font-family: var(--display); opacity: .78; margin-right: 4px; }
@@ -73,7 +75,7 @@ h1 { font: 600 25px/1.1 var(--display); margin: 0; min-width: 8.2em; }
 .bar.from { border-radius: 0 4px 4px 0; margin-left: 0; }
 .bar.to { border-radius: 4px 0 0 4px; margin-right: 0; }
 .bar.from.to { border-radius: 0; }
-.ghost { opacity: .6; text-decoration: line-through; background: none; border: 1px dashed var(--muted); line-height: 15px; }
+.ghost { opacity: .6; text-decoration: line-through; background: none; border: 1px dashed var(--muted); line-height: calc(var(--lane) - 5px); }
 .extend { display: block; margin: 10px auto; scroll-snap-align: none; }
 
 #setup { flex: 1; overflow: auto; border-top: 1px solid var(--line); }
@@ -130,13 +132,13 @@ fieldset label, .cal { display: flex; gap: 8px; align-items: baseline; padding: 
   .head, .week { grid-template-columns: 22px repeat(7, minmax(0, 1fr)); }
   .head { font-size: 11.5px; } .head span { padding-left: 3px; } .head span:first-child { visibility: hidden; }
   .wk { font-size: 11px; padding: 4px 0 0; text-align: center; }
-  .top { height: 18px; padding: 0; } .top button { font-size: 12.5px; line-height: 16px; padding: 0 3px; white-space: nowrap; } .top .over { font-size: 10.5px; padding: 0 2px; }
+  .top { height: 18px; padding: 0; } .top button { font-size: 12.5px; line-height: 16px; padding: 0 3px; white-space: nowrap; } .top .over { font-size: 11px; line-height: 15px; padding: 0 4px; }
   .top .date { overflow: hidden; } .today .date { margin-left: 2px; }
   .flow { gap: 1px; padding-left: 1px; padding-right: 1px; }
-  .chip { height: 14px; line-height: 14px; font-size: 11px; padding: 0 2px; border-radius: 3px; text-overflow: clip; letter-spacing: -.01em; }
+  .chip { height: calc(var(--lane) - 1px); line-height: calc(var(--lane) - 1px); font-size: calc(var(--lane) * .4 + 5px); padding: 0 2px; border-radius: 3px; text-overflow: clip; letter-spacing: -.01em; }
   .flow .chip { width: 100%; } .week .chip time { display: none; }
-  .bars { row-gap: 2px; } .bar { height: 13px; line-height: 13px; margin: 0 1px; }
-  .ghost { line-height: 12px; }
+  .bars { row-gap: 2px; } .bar { height: calc(var(--lane) - 2px); line-height: calc(var(--lane) - 2px); margin: 0 1px; }
+  .ghost { line-height: calc(var(--lane) - 3px); }
   .extend { padding: 9px 16px; }
   /* Dialogs become sheets at the bottom, within reach of your thumb. */
   /* "absolute", not the default "fixed": after the keyboard closes, iPhones can draw fixed
